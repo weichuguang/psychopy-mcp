@@ -1,0 +1,9 @@
+{
+  "stimuli_dir": "E:\\PsychoPy-MCP\\examples\\nback\\stimuli",
+  "count": 0,
+  "files": [],
+  "notes": [
+    "Only files that exist under stimuli/ are listed.",
+    "SHA-256 is computed from the bytes actually on disk."
+  ]
+}

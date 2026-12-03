@@ -1,0 +1,33 @@
+# PsychoPy-MCP configuration.
+# Paths are resolved relative to this file, so the repository can be cloned
+# anywhere without editing machine-specific absolute paths.
+paths:
+  allowed_input_roots:
+    - ../examples
+    - ../outputs
+  output_root: ../outputs
+  log_root: ../outputs/logs
+
+runtime:
+  # Empty means "use the interpreter that is running the MCP server".
+  # Set this explicitly if the server runs outside the PsychoPy environment.
+  psychopy_python: ""
+  # Wall-clock limit for a full experiment subprocess (seconds).
+  timeout_seconds: 7200
+  # Wall-clock limit for the automated smoke test (seconds).
+  smoke_timeout_seconds: 180
+  # Grace period for a cooperative stop before terminating the child.
+  stop_grace_seconds: 10
+  max_trials: 5000
+  max_blocks: 100
+
+science:
+  min_trials_per_block: 1
+  max_trials_per_block: 2000
+  min_stimulus_duration_s: 0.01
+  max_stimulus_duration_s: 30.0
+  min_isi_s: 0.05
+  max_isi_s: 60.0
+  min_response_window_s: 0.05
+  max_response_window_s: 30.0
+  min_blocks: 1

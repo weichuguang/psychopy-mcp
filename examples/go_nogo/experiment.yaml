@@ -1,0 +1,49 @@
+schema_version: '1.0'
+experiment_name: Example go_nogo
+experiment_type: go_nogo
+description: Example go_nogo experiment
+parameters:
+  go_probability: 0.7
+  nogo_probability: 0.3
+  go_shape: circle
+  nogo_shape: square
+  go_color: green
+  nogo_color: red
+  shape_size: 0.15
+  max_consecutive_nogo: 3
+timing:
+  stimulus_duration_s: 0.3
+  isi_min_s: 0.7
+  isi_max_s: 0.9
+  response_window_s: 1.0
+randomization:
+  seed: 20261202
+  method: within_block
+  constraints: {}
+response:
+  required: true
+  keys:
+  - space
+  correct_key: space
+  response_condition: go
+output:
+  event_interface: file
+  lsl_stream_name: PsychoPy-MCP
+  serial_port: ''
+  serial_baudrate: 115200
+  parallel_address: 0
+  fullscreen: false
+  window_size:
+  - 1024
+  - 768
+  background_color: black
+events:
+  GO_ONSET: 1
+  NOGO_ONSET: 2
+  RESPONSE: 3
+  BLOCK_START: 10
+  BLOCK_END: 20
+blocks: 2
+trials_per_block: 10
+version: 0.1.0
+created_at: '2026-12-02T18:24:27+08:00'

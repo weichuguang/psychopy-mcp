@@ -1,0 +1,188 @@
+{
+  "version": "2026.12",
+  "baseline": "PsychoPy 2025.1.1 / Python 3.10",
+  "claims": [
+    {
+      "id": "TIMING-01",
+      "topic": "TIMING",
+      "statement": "A PsychoPy flip timestamp is a software-side estimate of when the frame was submitted and flipped; it is not a physical measurement of photon onset.",
+      "risk": "Treating software timestamps as physical onset times overstates temporal precision and can invalidate EEG/MEG latency claims.",
+      "source": "PsychoPy documentation: Window.flip and timing; Peirce et al. (2019), Behavior Research Methods."
+    },
+    {
+      "id": "TIMING-02",
+      "topic": "TIMING",
+      "statement": "Event markers on visual trials should be scheduled with the window's flip callback so that the marker is associated with the same refresh as the stimulus.",
+      "risk": "Sending a marker before or after flip introduces a variable offset of one or more frames.",
+      "source": "PsychoPy Window.callOnFlip documentation."
+    },
+    {
+      "id": "TIMING-03",
+      "topic": "TIMING",
+      "statement": "core.wait is suitable for coarse delays but not for precise visual stimulus timing; visual timing should be driven by flip and a monotonic clock.",
+      "risk": "Operating-system scheduling jitter accumulates when sleep-based timing is used for stimulus presentation.",
+      "source": "PsychoPy timing documentation; Bridges et al. (2020), Journal of Neuroscience Methods."
+    },
+    {
+      "id": "TIMING-04",
+      "topic": "TIMING",
+      "statement": "Audio onset cannot be inferred reliably from the time the playback function returns; loopback or microphone measurement is required.",
+      "risk": "Auditory ERP latencies are wrong if the software call time is treated as the acoustic onset.",
+      "source": "PsychoPy sound documentation; Peirce et al. (2019)."
+    },
+    {
+      "id": "TIMING-05",
+      "topic": "TIMING",
+      "statement": "Frame drops and refresh-rate instability should be recorded and inspected, not silently ignored.",
+      "risk": "Dropped frames change stimulus duration and can contaminate condition comparisons.",
+      "source": "PsychoPy Window.getActualFrameRate and frame timing documentation."
+    },
+    {
+      "id": "RANDOM-01",
+      "topic": "RANDOM",
+      "statement": "A non-negative random seed and the randomisation method must be stored with every run.",
+      "risk": "Without a recorded seed, the trial order cannot be reproduced or audited.",
+      "source": "PsychoPy data and randomisation documentation."
+    },
+    {
+      "id": "RANDOM-02",
+      "topic": "RANDOM",
+      "statement": "The condition file should be the single source of trial order; the runtime should not silently re-randomise it.",
+      "risk": "Two independent randomisations make the recorded design differ from the executed design.",
+      "source": "General reproducible-experiment practice; BIDS events conventions."
+    },
+    {
+      "id": "RANDOM-03",
+      "topic": "RANDOM",
+      "statement": "Condition counts should be balanced within blocks and the realised counts should be checked against the requested probabilities.",
+      "risk": "Unbalanced short blocks bias condition comparisons, especially in small ERP studies.",
+      "source": "Standard experimental-design guidance."
+    },
+    {
+      "id": "EVENT-01",
+      "topic": "EVENT",
+      "statement": "All event codes should be defined in one mapping that both the configuration and the generated script reference.",
+      "risk": "Locally hard-coded event codes diverge and make the event log uninterpretable.",
+      "source": "EEGLAB-MCP methodology layer; BIDS events recommendations."
+    },
+    {
+      "id": "EVENT-02",
+      "topic": "EVENT",
+      "statement": "Codes sent through an 8-bit parallel port must lie in 0-255 and be unique within the mapping.",
+      "risk": "Out-of-range or duplicate codes are truncated or ambiguous at the device.",
+      "source": "PsychoPy parallel port documentation."
+    },
+    {
+      "id": "EVENT-03",
+      "topic": "EVENT",
+      "statement": "The researcher must confirm the semantic role of each event code before analysis; a code is not self-describing.",
+      "risk": "Automated epoching on the wrong code produces a plausible but meaningless ERP.",
+      "source": "EEGLAB-MCP event-semantics gate; ERP analysis practice."
+    },
+    {
+      "id": "EVENT-04",
+      "topic": "EVENT",
+      "statement": "An LSL push time is not the acquisition-system timestamp unless clock offset and latency have been measured.",
+      "risk": "Mixing LSL, PsychoPy and amplifier clocks creates unknown offsets.",
+      "source": "Lab Streaming Layer documentation; EEG-BIDS."
+    },
+    {
+      "id": "DATA-01",
+      "topic": "DATA",
+      "statement": "Trial and event records should be written incrementally so that a crash does not erase the whole run.",
+      "risk": "A single end-of-experiment write loses all data if the process crashes.",
+      "source": "General data-safety practice."
+    },
+    {
+      "id": "DATA-02",
+      "topic": "DATA",
+      "statement": "An existing run directory with data must never be overwritten silently.",
+      "risk": "Silent overwrite destroys participant data and breaks the audit trail.",
+      "source": "PsychoPy-MCP safety design; EEGLAB-MCP read-only principle."
+    },
+    {
+      "id": "DATA-03",
+      "topic": "DATA",
+      "statement": "Each run should record hashes of the configuration, conditions, script and stimulus manifest together with software versions.",
+      "risk": "Without provenance, a result cannot be tied to the program that produced it.",
+      "source": "BIDS provenance recommendations; reproducible-research practice."
+    },
+    {
+      "id": "QC-01",
+      "topic": "QC",
+      "statement": "Software-level QC cannot verify physical stimulus onset, audio onset or external-device receipt.",
+      "risk": "A green QC report can be misread as evidence of millisecond timing accuracy.",
+      "source": "PsychoPy timing documentation; EEGLAB-MCP interpretation limits."
+    },
+    {
+      "id": "QC-02",
+      "topic": "QC",
+      "statement": "Unverified hardware timing must be reported as not_verified, not as PASS.",
+      "risk": "Overstating verification undermines the credibility of the QC report.",
+      "source": "PsychoPy-MCP design principle; EEGLAB-MCP methodology gates."
+    },
+    {
+      "id": "QC-03",
+      "topic": "QC",
+      "statement": "A missing response is a behavioural omission, not a missing trigger event.",
+      "risk": "Conflating response omissions with event loss produces false alarms and hides the real behavioural pattern.",
+      "source": "Response-time analysis practice."
+    },
+    {
+      "id": "RUNTIME-01",
+      "topic": "RUNTIME",
+      "statement": "A long experiment should run in a separate process so that a crash cannot take down the MCP server.",
+      "risk": "Running the experiment loop in the server blocks the protocol and loses control if the experiment crashes.",
+      "source": "PsychoPy-MCP architecture; EEGLAB-MCP process isolation."
+    },
+    {
+      "id": "RUNTIME-02",
+      "topic": "RUNTIME",
+      "statement": "A real experiment must not start without explicit user authorisation.",
+      "risk": "An agent-triggered run can disturb a participant or acquire data without consent.",
+      "source": "PsychoPy-MCP safety design."
+    },
+    {
+      "id": "RUNTIME-03",
+      "topic": "RUNTIME",
+      "statement": "Stopping an experiment should use a cooperative stop request first; forced termination is a last resort.",
+      "risk": "Killing the process immediately may truncate the data file and lose the final trials.",
+      "source": "Process-management practice; PsychoPy-MCP design."
+    },
+    {
+      "id": "BIDS-01",
+      "topic": "BIDS",
+      "statement": "In BIDS events files, onset is expressed in seconds from the start of the run.",
+      "risk": "Using an arbitrary clock origin makes the events file incompatible with downstream tools.",
+      "source": "BIDS specification, events.tsv."
+    },
+    {
+      "id": "BIDS-02",
+      "topic": "BIDS",
+      "statement": "A BIDS-style export is not a complete BIDS dataset, and software onsets must be labelled as such.",
+      "risk": "Overstating BIDS compliance misleads collaborators and reviewers.",
+      "source": "BIDS specification; EEG-BIDS (Pernet et al., 2019)."
+    },
+    {
+      "id": "GEN-01",
+      "topic": "GEN",
+      "statement": "Experiment programs should be generated from fixed templates and validated configuration, not from free-form model-written code.",
+      "risk": "Free-form code generation bypasses safety checks and is hard to audit.",
+      "source": "PsychoPy-MCP design; EEGLAB-MCP controlled-execution principle."
+    },
+    {
+      "id": "GEN-02",
+      "topic": "GEN",
+      "statement": "Static validation can detect syntax, undefined-name and structural problems, but cannot prove that the experimental design answers the research question.",
+      "risk": "A passing validator creates false confidence in the scientific design.",
+      "source": "PsychoPy-MCP validation limits."
+    },
+    {
+      "id": "GEN-03",
+      "topic": "GEN",
+      "statement": "Stimulus files must be hashed from the bytes on disk; their content and perceptual properties must not be guessed by the model.",
+      "risk": "A manifest that invents metadata cannot support reproducibility or audit.",
+      "source": "PsychoPy-MCP stimulus manifest design."
+    }
+  ]
+}

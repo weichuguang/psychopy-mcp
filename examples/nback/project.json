@@ -1,0 +1,11 @@
+{
+  "project_name": "nback",
+  "experiment_type": "nback",
+  "description": "Example nback",
+  "schema_version": "1.0",
+  "tool_version": "0.1.0",
+  "status": "conditions_generated",
+  "created_at": "2026-12-02T18:24:27+08:00",
+  "experiment_name": "Example nback",
+  "condition_seed": 20261202
+}

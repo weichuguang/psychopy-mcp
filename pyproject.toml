@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "psychopy-mcp"
+version = "0.1.0"
+description = "MCP server for reproducible, auditable PsychoPy experiment design, generation, execution and QC"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "PsychoPy-MCP contributors" }]
+keywords = [
+    "PsychoPy", "MCP", "Model Context Protocol", "psychology", "experiment",
+    "oddball", "Stroop", "Go/No-Go", "N-back", "reproducibility", "EEG",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "mcp>=1.2,<2",
+    "pydantic>=2.5",
+    "PyYAML>=6.0",
+    "Jinja2>=3.1",
+    "pandas>=1.5",
+    "numpy>=1.23",
+    "psutil>=5.9",
+    "pyflakes>=3.0",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+psychopy = ["psychopy>=2024.2"]
+lsl = ["pylsl>=1.16"]
+serial = ["pyserial>=3.5"]
+dev = ["pytest>=8.0", "ruff>=0.6", "build>=1.0"]
+docs = ["python-docx>=1.1"]
+
+[project.urls]
+Homepage = "https://github.com/weichuguang/psychopy-mcp"
+Repository = "https://github.com/weichuguang/psychopy-mcp"
+Issues = "https://github.com/weichuguang/psychopy-mcp/issues"
+
+[project.scripts]
+psychopy-mcp = "psychopy_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+psychopy_mcp = ["templates/*.j2", "data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: runs a real generated PsychoPy script in a subprocess (slow, opens a window)",
+    "smoke: end-to-end smoke test with a virtual participant",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# The server deliberately converts every failure into a structured error
+# envelope, and cleanup paths intentionally ignore close/serial failures.
+ignore = [
+    "BLE001",  # blind-except: defensive service boundaries
+    "S110",    # try-except-pass: cleanup must not mask the primary error
+    "RUF046",  # explicit int() casts are used for CSV/HW boundaries
+    "FURB192", # min/max style is not material here
+    "SIM102",  # nested guards are easier to read in the gate code
+    "ISC004",  # intentional implicit concatenation in a report column list
+    "RUF034",  # explicit branches document the two cases
+    "RUF007",  # zip over pre-validated equal-length lists
+]

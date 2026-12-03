@@ -1,0 +1,11 @@
+{
+  "project_name": "go_nogo",
+  "experiment_type": "go_nogo",
+  "description": "Example go_nogo",
+  "schema_version": "1.0",
+  "tool_version": "0.1.0",
+  "status": "conditions_generated",
+  "created_at": "2026-12-02T18:24:27+08:00",
+  "experiment_name": "Example go_nogo",
+  "condition_seed": 20261202
+}

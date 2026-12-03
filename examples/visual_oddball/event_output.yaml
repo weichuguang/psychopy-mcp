@@ -1,0 +1,8 @@
+interface: file
+lsl_stream_name: PsychoPy-MCP
+lsl_stream_type: Markers
+serial_port: ''
+serial_baudrate: 115200
+parallel_address: 0
+pulse_width_ms: 10.0
+enabled: true

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "PsychoPy-MCP: controlled, auditable PsychoPy experiment automation over MCP"
+message: "If you use this software, please cite the accompanying preprint and this repository."
+type: software
+authors:
+  - family-names: Wei
+    given-names: Chuguang
+    affiliation: "Institute of Psychology, Chinese Academy of Sciences, Beijing 100101, China"
+version: 0.1.0
+date-released: 2026-12-03
+license: MIT
+repository-code: "https://github.com/weichuguang/psychopy-mcp"
+keywords:
+  - PsychoPy
+  - Model Context Protocol
+  - MCP
+  - psychology
+  - experiment automation
+  - reproducibility
+  - EEG

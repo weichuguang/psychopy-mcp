@@ -1,0 +1,9 @@
+schema_version: '1.0'
+events:
+  CONGRUENT_ONSET: 1
+  INCONGRUENT_ONSET: 2
+  RESPONSE: 3
+  BLOCK_START: 10
+  BLOCK_END: 20
+device_interface: file
+description: Unified event mapping for Example stroop

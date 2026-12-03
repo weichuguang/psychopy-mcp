@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+outputs/
+examples/*/runs/
+examples/*/scripts/__pycache__/
+*.log
+_doc_extract.txt
+_preprint_ref.txt
+~$*

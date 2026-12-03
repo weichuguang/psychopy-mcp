@@ -1,0 +1,118 @@
+{
+  "version": "2026.12",
+  "profiles": [
+    {
+      "id": "M-CONFIG-ODDBALL-01",
+      "stage": "config",
+      "action": "create_experiment_config",
+      "paradigm": "auditory_oddball",
+      "parameters": ["standard_frequency_hz", "deviant_frequency_hz", "standard_probability", "deviant_probability", "blocks", "trials_per_block"],
+      "checks": ["probabilities sum to one", "frequencies differ", "events unique", "trial count within limits"],
+      "executable": true,
+      "claims": ["RANDOM-01", "RANDOM-03", "EVENT-01", "EVENT-02"]
+    },
+    {
+      "id": "M-CONFIG-VISUAL-01",
+      "stage": "config",
+      "action": "create_experiment_config",
+      "paradigm": "visual_oddball",
+      "parameters": ["standard_shape", "deviant_shape", "standard_probability", "deviant_probability"],
+      "checks": ["supported shapes", "probabilities sum to one", "events unique"],
+      "executable": true,
+      "claims": ["RANDOM-01", "RANDOM-03", "EVENT-01"]
+    },
+    {
+      "id": "M-CONFIG-STROOP-01",
+      "stage": "config",
+      "action": "create_experiment_config",
+      "paradigm": "stroop",
+      "parameters": ["colors", "words", "color_rgb", "congruent_probability"],
+      "checks": ["colour-word-key alignment", "colours have RGB values", "congruent probability in [0,1]"],
+      "executable": true,
+      "claims": ["RANDOM-01", "RANDOM-03", "EVENT-01"]
+    },
+    {
+      "id": "M-CONFIG-GONOGO-01",
+      "stage": "config",
+      "action": "create_experiment_config",
+      "paradigm": "go_nogo",
+      "parameters": ["go_probability", "nogo_probability", "go_shape", "nogo_shape"],
+      "checks": ["probabilities sum to one", "supported shapes", "response condition defined"],
+      "executable": true,
+      "claims": ["RANDOM-01", "RANDOM-03", "EVENT-01"]
+    },
+    {
+      "id": "M-CONFIG-NBACK-01",
+      "stage": "config",
+      "action": "create_experiment_config",
+      "paradigm": "nback",
+      "parameters": ["n_level", "letters", "match_probability"],
+      "checks": ["letter pool larger than n", "match probability in [0,1]", "trial count above n"],
+      "executable": true,
+      "claims": ["RANDOM-01", "RANDOM-02", "EVENT-01"]
+    },
+    {
+      "id": "M-COND-BALANCED-01",
+      "stage": "conditions",
+      "action": "generate_condition_file",
+      "parameters": ["seed", "blocks", "trials_per_block", "probabilities"],
+      "checks": ["balanced counts", "recorded seed", "no more than the configured run length of deviants/nogo"],
+      "executable": true,
+      "claims": ["RANDOM-01", "RANDOM-02", "RANDOM-03"]
+    },
+    {
+      "id": "M-GEN-TEMPLATE-01",
+      "stage": "generation",
+      "action": "generate_psychopy_script",
+      "parameters": ["experiment_type", "config", "event_output"],
+      "checks": ["validated config", "conditions exist", "fixed template", "no free-form code"],
+      "executable": true,
+      "claims": ["GEN-01", "GEN-03", "EVENT-01"]
+    },
+    {
+      "id": "M-VALIDATE-AST-01",
+      "stage": "validation",
+      "action": "validate_psychopy_script",
+      "parameters": ["script_path"],
+      "checks": ["AST syntax", "undefined names", "dangerous calls", "required APIs", "embedded config matches"],
+      "executable": true,
+      "claims": ["GEN-01", "GEN-02", "EVENT-01"]
+    },
+    {
+      "id": "M-EVENT-UNIFIED-01",
+      "stage": "events",
+      "action": "validate_event_mapping",
+      "parameters": ["event_mapping_path", "interface"],
+      "checks": ["unique names and codes", "codes 0-255", "required events", "config consistency"],
+      "executable": true,
+      "claims": ["EVENT-01", "EVENT-02", "EVENT-03"]
+    },
+    {
+      "id": "M-RUNTIME-SUBPROCESS-01",
+      "stage": "runtime",
+      "action": "start_experiment",
+      "parameters": ["run_spec", "authorized", "smoke"],
+      "checks": ["prepared run", "authorization", "no existing data", "child process", "recorded PID"],
+      "executable": true,
+      "claims": ["RUNTIME-01", "RUNTIME-02", "RUNTIME-03", "DATA-02"]
+    },
+    {
+      "id": "M-QC-SOFTWARE-01",
+      "stage": "qc",
+      "action": "generate_experiment_qc_report",
+      "parameters": ["run_dir"],
+      "checks": ["trial counts", "condition counts", "response completeness", "RT range", "event integrity", "file hashes"],
+      "executable": true,
+      "claims": ["QC-01", "QC-02", "QC-03", "DATA-03", "TIMING-01"]
+    },
+    {
+      "id": "M-BIDS-EVENTS-01",
+      "stage": "export",
+      "action": "export_bids_events",
+      "parameters": ["run_dir", "subject_id", "task_name"],
+      "checks": ["onset origin", "time source labelled", "hardware_verified=false", "sidecar created"],
+      "executable": true,
+      "claims": ["BIDS-01", "BIDS-02", "EVENT-04", "TIMING-01"]
+    }
+  ]
+}

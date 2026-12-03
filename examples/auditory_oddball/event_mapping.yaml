@@ -1,0 +1,9 @@
+schema_version: '1.0'
+events:
+  STD_ONSET: 1
+  DEV_ONSET: 2
+  RESPONSE: 3
+  BLOCK_START: 10
+  BLOCK_END: 20
+device_interface: file
+description: Unified event mapping for Auditory Oddball 80/20

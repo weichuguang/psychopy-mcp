@@ -1,0 +1,40 @@
+{
+  "stimuli_dir": "E:\\PsychoPy-MCP\\examples\\auditory_oddball\\stimuli",
+  "count": 2,
+  "files": [
+    {
+      "stimulus_id": "tone_1500Hz",
+      "path": "stimuli\\tone_1500Hz.wav",
+      "relative_path": "stimuli\\tone_1500Hz.wav",
+      "file_type": "wav",
+      "bytes": 8864,
+      "sha256": "0bfd08bbed1686c5e663b4a358658341de4a9d287477c8d8fadddc25c6fb1321",
+      "conditions": [
+        "deviant"
+      ],
+      "presentation": {
+        "stimulus_duration_s": "0.1",
+        "isi_s": "0.969388"
+      }
+    },
+    {
+      "stimulus_id": "tone_500Hz",
+      "path": "stimuli\\tone_500Hz.wav",
+      "relative_path": "stimuli\\tone_500Hz.wav",
+      "file_type": "wav",
+      "bytes": 8864,
+      "sha256": "68f0538fad04f3f3aa12932cbb68b2916e0114a5448e3f84e6fb2f3846c96dc0",
+      "conditions": [
+        "standard"
+      ],
+      "presentation": {
+        "stimulus_duration_s": "0.1",
+        "isi_s": "0.865893"
+      }
+    }
+  ],
+  "notes": [
+    "Only files that exist under stimuli/ are listed.",
+    "SHA-256 is computed from the bytes actually on disk."
+  ]
+}

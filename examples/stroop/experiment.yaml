@@ -1,0 +1,74 @@
+schema_version: '1.0'
+experiment_name: Example stroop
+experiment_type: stroop
+description: Example stroop experiment
+parameters:
+  colors:
+  - red
+  - green
+  - blue
+  - yellow
+  words:
+  - RED
+  - GREEN
+  - BLUE
+  - YELLOW
+  color_rgb:
+    red:
+    - 1.0
+    - 0.0
+    - 0.0
+    green:
+    - 0.0
+    - 0.65
+    - 0.0
+    blue:
+    - 0.0
+    - 0.0
+    - 1.0
+    yellow:
+    - 1.0
+    - 0.85
+    - 0.0
+  congruent_probability: 0.5
+  max_consecutive_incongruent: 4
+  font_height: 0.12
+timing:
+  stimulus_duration_s: 1.5
+  isi_min_s: 1.0
+  isi_max_s: 1.2
+  response_window_s: 2.0
+randomization:
+  seed: 20261202
+  method: within_block
+  constraints: {}
+response:
+  required: true
+  keys:
+  - r
+  - g
+  - b
+  - y
+  correct_key: ''
+  response_condition: all
+output:
+  event_interface: file
+  lsl_stream_name: PsychoPy-MCP
+  serial_port: ''
+  serial_baudrate: 115200
+  parallel_address: 0
+  fullscreen: false
+  window_size:
+  - 1024
+  - 768
+  background_color: black
+events:
+  CONGRUENT_ONSET: 1
+  INCONGRUENT_ONSET: 2
+  RESPONSE: 3
+  BLOCK_START: 10
+  BLOCK_END: 20
+blocks: 2
+trials_per_block: 10
+version: 0.1.0
+created_at: '2026-12-02T18:24:27+08:00'

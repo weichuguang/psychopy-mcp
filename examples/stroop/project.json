@@ -1,0 +1,11 @@
+{
+  "project_name": "stroop",
+  "experiment_type": "stroop",
+  "description": "Example stroop",
+  "schema_version": "1.0",
+  "tool_version": "0.1.0",
+  "status": "conditions_generated",
+  "created_at": "2026-12-02T18:24:27+08:00",
+  "experiment_name": "Example stroop",
+  "condition_seed": 20261202
+}
